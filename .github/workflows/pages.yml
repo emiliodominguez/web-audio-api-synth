@@ -30,8 +30,9 @@ jobs:
             - run: npm test
             - name: Upload site
               if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-              uses: actions/upload-pages-artifact@v5
+              uses: actions/upload-artifact@v7
               with:
+                  name: site
                   path: dist
 
     deploy:
@@ -40,13 +41,32 @@ jobs:
         needs: check
         runs-on: ubuntu-latest
         permissions:
+            contents: write
             pages: write
-            id-token: write
         environment:
             name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
+            url: https://emiliodominguez.github.io/web-audio-api-synth/
         steps:
-            - uses: actions/configure-pages@v6
-            - name: Deploy site
-              id: deployment
-              uses: actions/deploy-pages@v5
+            - uses: actions/checkout@v7
+              with:
+                  ref: gh-pages
+                  path: site
+            - uses: actions/download-artifact@v8
+              with:
+                  name: site
+                  path: dist
+            - name: Publish compiled files
+              run: |
+                  rsync --archive --delete --exclude='.git' dist/ site/
+                  touch site/.nojekyll
+                  git -C site config user.name 'github-actions[bot]'
+                  git -C site config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  git -C site add --all
+                  if ! git -C site diff --cached --quiet; then
+                    git -C site commit -m "chore(pages): deploy ${GITHUB_SHA}"
+                    git -C site push origin HEAD:gh-pages
+                  fi
+            - name: Request Pages build
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

@@ -79,4 +79,10 @@ The browser tests cover audio output from every preset, note ownership, sustain,
 
 Deploy the generated `dist/` directory to a static host. Asset URLs are relative, so the build can also be served from a subdirectory such as GitHub Pages.
 
-The GitHub Actions workflow checks formatting, builds the app, and runs the browser tests on pushes and pull requests. Successful pushes to `main` also publish `dist/` to the existing GitHub Pages site.
+The GitHub Actions workflow checks formatting, builds the app, and runs the browser tests on pushes and pull requests. Successful pushes to `main` copy the compiled files from `dist/` to `gh-pages` and request a Pages build. GitHub Pages publishes that branch, so it serves JavaScript and CSS rather than TypeScript source.
+
+To run the same browser tests against the published demo:
+
+```sh
+SYNTH_BASE_URL=https://emiliodominguez.github.io/web-audio-api-synth/ npm test
+```

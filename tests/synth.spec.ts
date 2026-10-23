@@ -23,7 +23,7 @@ async function openSynth(page: Page): Promise<string[]> {
 	page.on("pageerror", function captureError(error) {
 		errors.push(error.message);
 	});
-	await page.goto("/");
+	await page.goto("./");
 	await expect(page.locator("#screen-name")).toHaveText("Studio piano");
 	return errors;
 }
@@ -137,7 +137,7 @@ test("invalid saved settings fall back safely and valid numbers are clamped", as
 	});
 	// The init script deliberately owns only the first page; a new page can read the patched storage.
 	const restored = await page.context().newPage();
-	await restored.goto("/");
+	await restored.goto("./");
 	await expect(restored.locator("#volume")).toHaveValue("1");
 	await expect(restored.locator("#filter-amount")).toHaveValue("80");
 	await expect(restored.locator("#screen-name")).toHaveText("Init synth");
