@@ -1,8 +1,33 @@
-# JS Synth
+# JS Synth | Play a synthesizer in your browser
 
-A polyphonic keyboard built with TypeScript, SCSS Modules, and the Web Audio API. Includes six sound presets, velocity-sensitive pointer input, computer keyboard shortcuts, optional MIDI, sustain and pitch controls, reverb, delay, and a live waveform display.
+Play piano, electric keys, lead, organ, pad, and analog synth sounds with your computer keyboard, a MIDI controller, or touch. Audio is generated in your browser with the Web Audio API.
 
-## Development
+**[Play JS Synth](https://emiliodominguez.github.io/web-audio-api-synth/)** · [Run locally](#run-locally)
+
+[![Build and browser tests](https://github.com/emiliodominguez/web-audio-api-synth/actions/workflows/pages.yml/badge.svg)](https://github.com/emiliodominguez/web-audio-api-synth/actions/workflows/pages.yml)
+
+![JS Synth with six sound presets, sound controls, pitch and modulation wheels, and a piano keyboard](public/social-preview.png)
+
+![Plays the pianito Fabián](assets/pianito.gif)
+
+## What you can play
+
+| Sound         | Preset       |
+| ------------- | ------------ |
+| Piano         | Studio piano |
+| Electric keys | Tine keys    |
+| Lead          | Cumbia lead  |
+| Organ         | Reed organ   |
+| Pad           | Velvet pad   |
+| Analog synth  | Init synth   |
+
+- 49 on-screen keys from C3 to C7, with up to 24 voices.
+- Velocity-sensitive touch and pen input, multi-touch chords, and glissando.
+- MIDI notes, sustain pedal, pitch bend, and modulation.
+- Oscillator waveforms, filter, envelope, vibrato, reverb, and feedback delay.
+- Live waveform and output meter, light and dark themes, and locally saved patches.
+
+## Run locally
 
 Use Node.js 22.12 or newer.
 
@@ -53,3 +78,5 @@ npm run preview
 The browser tests cover audio output from every preset, note ownership, sustain, cancellation, saved patches, MIDI messages, and mobile controls. MIDI tests emulate a device; a physical keyboard can be connected for a hardware check.
 
 Deploy the generated `dist/` directory to a static host. Asset URLs are relative, so the build can also be served from a subdirectory such as GitHub Pages.
+
+The GitHub Actions workflow checks formatting, builds the app, and runs the browser tests on pushes and pull requests. Successful pushes to `main` also publish `dist/` to the existing GitHub Pages site.

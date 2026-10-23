@@ -19,5 +19,31 @@
 	},
 	"name": "web-audio-api-synth",
 	"private": true,
-	"type": "module"
+	"type": "module",
+	"description": "Play a polyphonic synthesizer in your browser with six presets, MIDI input, touch controls, reverb, and delay.",
+	"homepage": "https://emiliodominguez.github.io/web-audio-api-synth/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/emiliodominguez/web-audio-api-synth.git"
+	},
+	"bugs": {
+		"url": "https://github.com/emiliodominguez/web-audio-api-synth/issues"
+	},
+	"keywords": [
+		"synthesizer",
+		"web-audio-api",
+		"web-midi-api",
+		"midi",
+		"piano",
+		"polyphonic",
+		"virtual-instrument",
+		"browser-synthesizer",
+		"music",
+		"audio",
+		"sound-synthesis",
+		"typescript",
+		"javascript",
+		"vite",
+		"scss"
+	]
 }
