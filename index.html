@@ -1,26 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="./style.css" />
-        <title>Web Audio API Synth</title>
-    </head>
-    <body>
-        <main class="container">
-            <div id="keyboard-controls">
-                <div class="screen-container">
-                    <div class="screen">
-                        <h3>JS Synth</h3>
-                        <ul id="screen-data"></ul>
-                    </div>
-                </div>
-            </div>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="A polyphonic Web Audio synthesizer with piano, electric keys, leads, organ, pads, and MIDI input." />
+		<title>JS Synth — Polyphonic keyboard</title>
+	</head>
+	<body>
+		<main class="container" aria-label="JS Synth keyboard">
+			<header class="instrument-header">
+				<div class="identity">
+					<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+					<h1>JS Synth<span>Polyphonic keyboard</span></h1>
+				</div>
 
-            <div id="keyboard-keys"></div>
-        </main>
+				<div class="header-actions">
+					<span class="audio-status"><i id="audio-light"></i><span id="audio-status">Touch a key to start</span></span>
+					<button id="midi-button" class="hardware-button" type="button">Connect MIDI</button>
+					<button id="theme-button" class="theme-button" type="button" aria-label="Switch to light theme" title="Switch theme">☼</button>
+				</div>
+			</header>
 
-        <script src="./js/main.js" type="module"></script>
-    </body>
+			<nav id="preset-bank" class="preset-bank" aria-label="Sound presets"></nav>
+
+			<div id="keyboard-controls">
+				<div class="screen-container">
+					<div class="screen">
+						<div class="screen-heading"><span id="screen-program">01 / Piano</span><span id="screen-voices">0 voices</span></div>
+						<h2 id="screen-name">Studio piano</h2>
+						<canvas id="screen-scope" width="480" height="110" aria-label="Live audio waveform"></canvas>
+						<ul id="screen-data"></ul>
+						<div class="level-meter" aria-label="Output level"><span id="output-level"></span></div>
+					</div>
+					<div id="master-control"></div>
+				</div>
+			</div>
+
+			<button
+				id="controls-toggle"
+				class="hardware-button controls-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="keyboard-controls"
+			>
+				Sound controls <span aria-hidden="true">+</span>
+			</button>
+
+			<div class="performance-bar">
+				<div class="octave-control">
+					<span>Octave</span>
+					<button id="octave-down" class="hardware-button" type="button" aria-label="Lower computer keyboard octave">−</button>
+					<output id="octave-value">C4</output>
+					<button id="octave-up" class="hardware-button" type="button" aria-label="Raise computer keyboard octave">+</button>
+				</div>
+
+				<button id="sustain-button" class="hardware-button" type="button" aria-pressed="false"><i></i>Sustain <kbd>Space</kbd></button>
+				<span id="playing-hint" class="playing-hint">Play with A–; or touch the keys</span>
+
+				<div class="keyboard-navigation">
+					<button id="keys-left" class="hardware-button" type="button" aria-label="Show lower notes">‹</button>
+					<button id="keys-right" class="hardware-button" type="button" aria-label="Show higher notes">›</button>
+				</div>
+
+				<button id="panic-button" class="hardware-button panic-button" type="button" title="Release all notes (Escape)">All notes off</button>
+			</div>
+
+			<div class="keyboard-stage">
+				<div class="performance-wheels">
+					<label class="wheel-control">
+						<span>Pitch</span>
+						<span class="wheel"
+							><span class="wheel-drum"></span
+							><input id="pitch" type="range" min="-200" max="200" step="1" value="0" aria-label="Pitch bend"
+						/></span>
+						<span class="wheel-end">− / +</span>
+					</label>
+					<label class="wheel-control">
+						<span>Mod</span>
+						<span class="wheel"
+							><span class="wheel-drum"></span
+							><input id="modulation" type="range" min="0" max="100" step="1" value="0" aria-label="Modulation depth"
+						/></span>
+						<span class="wheel-end">0 / 100</span>
+					</label>
+				</div>
+
+				<div class="keyboard-scroll" tabindex="-1">
+					<div id="keyboard-keys" role="group" aria-label="Piano keyboard, C3 to C7" tabindex="0"></div>
+				</div>
+			</div>
+
+			<footer class="instrument-footer">
+				<span><i class="status-light"></i><span id="patch-status">Studio piano · ready</span></span>
+				<span>Drag knobs · Shift for precision · Double-click to reset</span>
+				<span class="signature">Made to be played.</span>
+			</footer>
+		</main>
+
+		<p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+		<script type="module" src="./js/main.ts"></script>
+	</body>
 </html>

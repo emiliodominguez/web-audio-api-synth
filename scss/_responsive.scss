@@ -1,0 +1,280 @@
+@media (max-width: 1200px) {
+	body {
+		padding: 40px 30px;
+	}
+	.container {
+		padding-inline: 22px;
+	}
+	:global(#keyboard-controls) {
+		gap: 18px;
+		grid-template-columns: minmax(190px, 1.3fr) minmax(110px, 0.8fr) repeat(2, minmax(135px, 1fr)) minmax(160px, 1.15fr);
+	}
+	.preset-bank button {
+		gap: 8px;
+		padding-inline: 10px;
+	}
+	.control.knob .knob-housing {
+		width: 33px;
+		height: 33px;
+	}
+	.controls-group {
+		column-gap: 6px;
+	}
+	.playing-hint {
+		display: none;
+	}
+}
+
+@media (max-width: 1000px) {
+	:global(#keyboard-controls) {
+		grid-template-columns: 1.3fr 1fr 1.2fr;
+		gap: 24px;
+	}
+	.screen-container {
+		grid-row: span 2;
+	}
+	.screen {
+		min-height: 230px;
+	}
+	.screen canvas {
+		height: 100px;
+	}
+	.controls-group.envelope {
+		grid-column: 2;
+	}
+	.controls-group.effects {
+		grid-column: 3;
+		grid-row: 2;
+	}
+	.controls-group.oscillator .knob {
+		grid-column: auto;
+		margin-top: 0;
+	}
+	.controls-group.oscillator {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.controls-group.oscillator .knob {
+		grid-column: span 2;
+		margin-top: 14px;
+	}
+	.screen h2 {
+		font-size: 21px;
+	}
+	.instrument-footer > span:nth-child(2) {
+		font-size: 8px;
+	}
+}
+
+@media (max-width: 700px) {
+	.controls-toggle {
+		display: flex;
+		justify-content: space-between;
+		width: 100%;
+		margin: 0 0 17px;
+		padding: 10px 12px;
+		font-size: 11px;
+	}
+
+	.container:not(.controls-open) :global(#keyboard-controls) > .controls-group {
+		display: none;
+	}
+
+	body {
+		padding: 28px 18px;
+	}
+	.container {
+		padding-inline: 17px;
+	}
+	.instrument-header {
+		gap: 10px;
+		min-height: 85px;
+	}
+	.instrument-header h1 {
+		font-size: 25px;
+	}
+	.brand-mark {
+		display: none;
+	}
+	.audio-status {
+		display: none;
+	}
+	.header-actions {
+		gap: 9px;
+	}
+	.preset-bank {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: 11px;
+		padding-bottom: 23px;
+	}
+	.preset-bank button {
+		min-height: 45px;
+		gap: 7px;
+		padding: 9px;
+	}
+	.preset-bank button strong {
+		font-size: 10px;
+	}
+	:global(#keyboard-controls) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px 25px;
+		padding-top: 9px;
+	}
+	.screen-container {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		display: grid;
+		grid-template-columns: 1fr 100px;
+		gap: 24px;
+		align-items: center;
+	}
+	.screen {
+		min-height: 176px;
+	}
+	.screen canvas {
+		height: 50px;
+	}
+	.screen h2 {
+		font-size: 23px;
+	}
+	.controls-group.master {
+		margin-top: 0;
+	}
+	.control.bar {
+		gap: 15px;
+	}
+	.control.bar label {
+		grid-column: 1 / -1;
+	}
+	.control.bar output {
+		grid-row: 3;
+		grid-column: 1 / -1;
+		text-align: center;
+	}
+	.controls-group.oscillator {
+		grid-column: 1;
+	}
+	.controls-group.tone {
+		grid-column: 2;
+	}
+	.controls-group.envelope {
+		grid-column: 1;
+	}
+	.controls-group.effects {
+		grid-column: 2;
+		grid-row: auto;
+	}
+	.control.knob .knob-housing {
+		width: 36px;
+		height: 36px;
+	}
+	.performance-bar {
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.performance-bar .panic-button {
+		font-size: 9px;
+	}
+	.performance-bar .keyboard-navigation {
+		margin-left: auto;
+	}
+	:global(#sustain-button) kbd {
+		display: none;
+	}
+	.keyboard-stage {
+		gap: 13px;
+		padding-inline: 0;
+	}
+	.performance-wheels {
+		width: 63px;
+		gap: 9px;
+	}
+	:global(#keyboard-keys) {
+		height: 205px;
+		min-width: 1000px;
+	}
+	.instrument-footer {
+		gap: 10px;
+		min-height: 55px;
+	}
+	.instrument-footer > span:nth-child(2) {
+		display: none;
+	}
+}
+
+@media (max-width: 420px) {
+	body {
+		padding: 20px 12px;
+	}
+	.container {
+		padding-inline: 14px;
+	}
+	.instrument-header h1 {
+		font-size: 24px;
+	}
+	.header-actions .hardware-button {
+		padding-inline: 8px;
+		font-size: 9px;
+	}
+	.preset-bank button {
+		gap: 5px;
+		padding-inline: 7px;
+	}
+	.preset-bank button span {
+		font-size: 8px;
+	}
+	.preset-bank button strong {
+		font-size: 9px;
+	}
+	.screen-container {
+		grid-template-columns: 1fr;
+		gap: 15px;
+	}
+	.screen {
+		min-height: 180px;
+	}
+	.control.bar {
+		grid-template-columns: 1fr auto;
+		gap: 11px;
+	}
+	.control.bar label {
+		grid-column: 1;
+	}
+	.control.bar output {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	:global(#keyboard-controls) {
+		gap: 23px 17px;
+	}
+	.control.knob .knob-housing {
+		width: 30px;
+		height: 30px;
+	}
+	.control.knob label,
+	.control output {
+		font-size: 8px;
+	}
+	.performance-bar {
+		gap: 11px;
+	}
+	.performance-bar .octave-control {
+		gap: 6px;
+	}
+	.performance-bar .panic-button {
+		margin-left: 0;
+	}
+	.performance-bar .keyboard-navigation {
+		order: 1;
+	}
+	.instrument-footer .signature {
+		font-size: 9px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+	}
+}

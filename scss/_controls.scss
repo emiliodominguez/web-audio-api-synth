@@ -1,190 +1,270 @@
-@use "./placeholders";
+@use "variables" as *;
 
-$control-light-width: 14px;
-$control-light-height: 8px;
-$control-light-off: #666;
-$control-light-on: #ec2045;
-$indicator-size: 25px;
-$indicator-offset: 10px;
-$indicator-color: #212023;
+:global(#keyboard-controls) {
+	display: grid;
+	grid-template-columns: minmax(210px, 1.5fr) minmax(130px, 0.9fr) minmax(150px, 1fr) minmax(150px, 1fr) minmax(175px, 1.15fr);
+	gap: 24px;
+	padding: 14px 4px 25px;
+	border-top: 1px solid var(--rule);
+}
 
-#keyboard-controls {
-    flex: 1;
-    width: 100%;
-    height: 100%;
-    padding: 10px;
-    user-select: none;
+.controls-group {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-content: start;
+	gap: 21px 9px;
+	min-width: 0;
+	border: 0;
+	padding: 0;
 
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-    grid-gap: 25px;
-    overflow: auto;
+	legend {
+		width: 100%;
+		margin-bottom: 23px;
+		padding-bottom: 9px;
+		border-bottom: 1px solid var(--rule);
+		font-size: 11px;
+		font-weight: 650;
+	}
+
+	&.oscillator {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 7px;
+
+		.knob {
+			grid-column: span 2;
+			margin-top: 12px;
+		}
+	}
+
+	&.envelope {
+		row-gap: 25px;
+	}
+
+	&.tone .select {
+		grid-column: 1 / -1;
+	}
+
+	&.master {
+		display: block;
+		margin-top: 19px;
+
+		legend {
+			display: none;
+		}
+	}
 }
 
 .control {
-    position: relative;
-    color: #eee;
+	position: relative;
+	min-width: 0;
 
-    label {
-        display: block;
-        font-size: 12px;
-        line-height: 1;
-        appearance: none;
-    }
+	label {
+		display: block;
+		font-size: 9px;
+		color: var(--muted);
+	}
 
-    &.bar {
-        input {
-            @extend %screen;
+	output {
+		font-size: 9px;
+		color: var(--ink);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
 
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: $indicator-size * 0.75;
-            outline: none;
-            margin-top: 8px;
+	&.bar {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 10px;
 
-            &::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                appearance: none;
-                width: $indicator-size * 0.75;
-                height: $indicator-size * 0.75;
-                border-radius: 5px;
-                background-image: radial-gradient(circle, $control-light-on, darken($control-light-on, 10%));
-                box-shadow: inset 0 0 $control-light-width lighten($control-light-on, 50%), 0 0 4px 2px lighten($control-light-on, 3%), 0 0 8px 2px $control-light-on,
-                    0 0 12px darken($control-light-on, 3%);
-                cursor: pointer;
-            }
+		label {
+			grid-column: 1;
+		}
+		output {
+			grid-column: 2;
+			grid-row: 1;
+		}
 
-            &::-moz-range-thumb {
-                width: $indicator-size * 0.75;
-                height: $indicator-size * 0.75;
-                border-radius: 5px;
-                background-image: radial-gradient(circle, $control-light-on, darken($control-light-on, 10%));
-                box-shadow: inset 0 0 $control-light-width lighten($control-light-on, 50%), 0 0 4px 2px lighten($control-light-on, 3%), 0 0 8px 2px $control-light-on,
-                    0 0 12px darken($control-light-on, 3%);
-                cursor: pointer;
-            }
-        }
-    }
+		input {
+			grid-column: 1 / -1;
+			width: 100%;
+			height: 5px;
+			margin: 3px 0 5px;
+			border-radius: 2px;
+			appearance: none;
+			background-color: var(--recess);
+			background-image: linear-gradient(90deg, var(--accent) var(--fill), transparent var(--fill));
+			box-shadow:
+				inset 0 1px 3px #0005,
+				0 1px var(--highlight);
+			cursor: pointer;
 
-    &.knob {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px;
+			&::-webkit-slider-thumb {
+				appearance: none;
+				width: 14px;
+				height: 23px;
+				border: 1px solid #20232b;
+				border-radius: 2px;
+				background-color: #454952;
+				background-image: linear-gradient(transparent 44%, #c7d2d9 45% 52%, transparent 53%), linear-gradient(#656976, #2e323a);
+				box-shadow:
+					inset 0 1px #ffffff44,
+					0 2px 3px #0005;
+			}
 
-        + .knob {
-            margin-top: $indicator-size + $indicator-offset;
-        }
+			&::-moz-range-thumb {
+				width: 14px;
+				height: 23px;
+				border: 1px solid #20232b;
+				border-radius: 2px;
+				background-color: #454952;
+				background-image: linear-gradient(transparent 44%, #c7d2d9 45% 52%, transparent 53%), linear-gradient(#656976, #2e323a);
+				box-shadow:
+					inset 0 1px #ffffff44,
+					0 2px 3px #0005;
+			}
+		}
+	}
 
-        &::before,
-        &::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-        }
+	&.knob {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 11px;
+		--rotation: -135deg;
+		--arc: 0deg;
 
-        &::before {
-            top: ($indicator-size * 0.65);
-            left: 0;
-            width: $indicator-size;
-            height: $indicator-size;
-            background-image: radial-gradient(circle, $indicator-color, lighten($indicator-color, 5%));
-            box-shadow: 0 0 0 1px darken($indicator-color, 5%), 0 0 0 1px darken($indicator-color, 10%);
-        }
+		label {
+			white-space: nowrap;
+		}
 
-        &::after {
-            $knob-indicator-size: $indicator-size * 0.15;
-            $knob-indicator-color: $control-light-on;
+		.knob-housing {
+			position: relative;
+			width: $indicator-size;
+			height: $indicator-size;
+			margin: 3px 0;
 
-            top: $indicator-size * 0.85;
-            left: $indicator-size * 0.5;
-            width: $knob-indicator-size;
-            height: $knob-indicator-size;
-            margin-left: $knob-indicator-size * -0.5;
-            background-color: $knob-indicator-color;
-            box-shadow: inset 0 0 $knob-indicator-size lighten($knob-indicator-color, 50%), 0 0 4px 2px lighten($knob-indicator-color, 3%), 0 0 6px 2px $knob-indicator-color,
-                0 0 8px darken($knob-indicator-color, 3%);
-            // transform-origin: $indicator-size * 0.15 $knob-indicator-size;
-            // transform: rotate(45deg);
-        }
+			&::before {
+				content: "";
+				position: absolute;
+				inset: -5px;
+				border-radius: 50%;
+				background-image: conic-gradient(from 225deg, var(--accent) var(--arc), var(--rule) var(--arc) 270deg, transparent 270deg);
+				mask-image: radial-gradient(transparent 64%, #000 67%);
+			}
+		}
 
-        label {
-            flex: 1;
-            white-space: pre;
-        }
+		.knob-cap {
+			position: absolute;
+			inset: 2px;
+			border-radius: 50%;
+			background-color: #343840;
+			background-image: radial-gradient(ellipse at 40% 20%, #626873, #33363f 65%, #272a31);
+			box-shadow:
+				0 3px 4px #0007,
+				0 0 0 2px #24262d,
+				inset 0 1px 1px #ffffff38,
+				inset 0 -2px 3px #0007;
+			transform: rotate(var(--rotation));
 
-        input {
-            @extend %screen;
+			&::after {
+				content: "";
+				position: absolute;
+				top: 3px;
+				left: calc(50% - 1px);
+				width: 2px;
+				height: 10px;
+				border-radius: 2px;
+				background-color: #e0e8e8;
+			}
+		}
 
-            width: 100%;
-            max-width: calc(100% - #{$indicator-size + $indicator-offset});
-            margin-left: auto;
-            padding: 4px;
-            -moz-appearance: textfield;
-            appearance: textfield;
+		input {
+			position: absolute;
+			inset: -8px;
+			width: calc(100% + 16px);
+			height: calc(100% + 16px);
+			opacity: 0;
+			cursor: ns-resize;
+			touch-action: none;
+		}
 
-            &::-webkit-outer-spin-button,
-            &::-webkit-inner-spin-button {
-                -webkit-appearance: none;
-                appearance: none;
-                margin: 0;
-            }
+		&:has(input:focus-visible) .knob-housing,
+		&.adjusting .knob-housing {
+			outline: 2px solid var(--focus);
+			outline-offset: 6px;
+			border-radius: 50%;
+		}
+	}
 
-            &:focus {
-                outline: none;
-            }
-        }
-    }
+	&.radio {
+		min-height: 43px;
+		border: 1px solid var(--case-edge);
+		border-radius: 3px;
+		background-color: var(--recess);
+		box-shadow:
+			inset 0 1px 3px #0002,
+			0 1px var(--highlight);
 
-    &.radio {
-        gap: 8px;
-        padding: 5px;
-        padding-left: $control-light-width + 8px;
+		label {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+			gap: 3px;
+			height: 100%;
+			padding: 4px;
+			font-size: 8px;
 
-        + .radio {
-            margin-top: 5px;
-        }
+			span {
+				font-size: 20px;
+				line-height: 1;
+			}
+		}
 
-        &:has(input:checked) {
-            &::after {
-                opacity: 1;
-            }
-        }
+		input {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0;
+			cursor: pointer;
+		}
 
-        &::before,
-        &::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: $control-light-width;
-            height: $control-light-height;
-            margin-top: $control-light-height * -0.5;
-            border-radius: 2px;
-            order: -1;
-        }
+		&:has(input:checked) {
+			border-color: var(--accent);
+			label {
+				color: var(--ink);
+			}
+			label span {
+				color: var(--accent);
+			}
+		}
 
-        &::before {
-            background-color: $control-light-off;
-        }
+		&:has(input:focus-visible) {
+			outline: 2px solid var(--focus);
+			outline-offset: 3px;
+		}
+	}
 
-        &::after {
-            background-image: radial-gradient(circle, $control-light-on, darken($control-light-on, 10%));
-            box-shadow: inset 0 0 $control-light-width lighten($control-light-on, 50%), 0 0 4px 2px lighten($control-light-on, 3%), 0 0 8px 2px $control-light-on,
-                0 0 12px darken($control-light-on, 3%);
-            opacity: 0;
-            transition: opacity ease 250ms;
-        }
+	&.select {
+		label {
+			margin-bottom: 9px;
+		}
 
-        input {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            z-index: 1;
-            cursor: pointer;
-        }
-    }
+		select {
+			width: 100%;
+			min-width: 0;
+			padding: 7px 6px;
+			border: 1px solid var(--case-edge);
+			border-radius: 3px;
+			color: var(--ink);
+			background-color: var(--recess);
+			font-size: 10px;
+			cursor: pointer;
+		}
+	}
+}
+
+.controls-toggle {
+	display: none;
 }

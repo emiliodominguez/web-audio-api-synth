@@ -1,11 +1,14 @@
 %screen {
-    --screen-glow: 0 0 4px #96ffff, 0 0 8px #96ffff;
+	--glow-color: #b5e5d8;
 
-    background-color: #222;
-    border: 2px solid #555;
-    letter-spacing: 0.5px;
-    color: #fff;
-    font-family: var(--screen-font);
-    text-shadow: var(--screen-glow);
-    border-radius: 4px;
+	color: var(--glow-color);
+	background-color: #162727;
+	background-image: linear-gradient(110deg, #253c36, #182a29 60%, #152525);
+	border: 1px solid #101b1c;
+	border-radius: 5px;
+	font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	box-shadow:
+		inset 0 3px 8px #0006,
+		0 1px var(--highlight),
+		0 0 0 4px var(--recess);
 }

@@ -1,0 +1,61 @@
+import type { Preset } from "../types";
+
+export const presets: readonly Preset[] = Object.freeze([
+	{ name: "Studio piano", family: "Piano", engine: "piano", wave: "triangle", values: {} },
+	{
+		name: "Tine keys",
+		family: "Electric",
+		engine: "electric",
+		wave: "sine",
+		values: { "filter-amount": 6500, "release-time": 0.65, "note-length": 3.2, "delay-amount": 0.1, reverb: 0.22 },
+	},
+	{
+		name: "Cumbia lead",
+		family: "Lead",
+		engine: "lead",
+		wave: "sawtooth",
+		values: {
+			detune: 7,
+			"filter-amount": 3800,
+			"filter-q": 1.4,
+			"attack-time": 0.008,
+			"note-length": 0.2,
+			"release-time": 0.14,
+			"vibrato-amount": 3,
+			"delay-amount": 0.22,
+			"delay-time": 0.24,
+			reverb: 0.12,
+		},
+	},
+	{
+		name: "Reed organ",
+		family: "Reeds",
+		engine: "organ",
+		wave: "square",
+		values: { detune: 6, "filter-amount": 5800, "attack-time": 0.025, "release-time": 0.18, "vibrato-amount": 4, reverb: 0.2 },
+	},
+	{
+		name: "Velvet pad",
+		family: "Strings",
+		engine: "pad",
+		wave: "triangle",
+		values: {
+			detune: 11,
+			"filter-amount": 2600,
+			"attack-time": 0.45,
+			"release-time": 1.6,
+			"note-length": 1.2,
+			"vibrato-amount": 5,
+			"vibrato-speed": 0.8,
+			"delay-amount": 0.12,
+			reverb: 0.34,
+		},
+	},
+	{
+		name: "Init synth",
+		family: "Analog",
+		engine: "synth",
+		wave: "sawtooth",
+		values: { "filter-amount": 6200, "attack-time": 0.012, "release-time": 0.25, "note-length": 0.4, reverb: 0.1 },
+	},
+]);
